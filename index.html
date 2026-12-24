@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Ed</title>
+  <style>
+    :root {
+      --bg-deep: #0f1c1e;
+      --bg-mid: #162a2c;
+      --cream: #f8f5f0;
+      --paper: #faf7f2;
+      --gold: #d4a373;
+      --crimson: #9e2a2b;
+      --text-dark: #2b2d42;
+      --text-muted: #5c6378;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1d3639 0%, var(--bg-deep) 75%);
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    /* Subtle Falling Snow */
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    /* --- ENVELOPE VIEW --- */
+    .envelope-screen {
+      text-align: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .envelope-screen.hidden {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+      display: none;
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .envelope-title {
+      font-size: 28px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .envelope-sub {
+      font-size: 15px;
+      color: #cbd5e1;
+      font-style: italic;
+      margin-bottom: 34px;
+    }
+
+    .envelope-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .envelope-card {
+      width: 290px;
+      height: 190px;
+      background: var(--paper);
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid #e6dfd5;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 95px;
+      background: #efe9df;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid #e0d6c8;
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #b83b3c, var(--crimson));
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-style: italic;
+      box-shadow: 0 6px 16px rgba(158, 42, 43, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      margin-top: 12px;
+    }
+
+    .tap-hint {
+      margin-top: 16px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* --- LETTER VIEW --- */
+    .letter-screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .letter-screen.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .paper-card {
+      background: var(--paper);
+      color: var(--text-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(212, 163, 115, 0.25);
+    }
+
+    .letter-header {
+      background: var(--bg-mid);
+      color: var(--cream);
+      text-align: center;
+      padding: 36px 28px 30px;
+    }
+
+    .letter-header h1 {
+      font-size: 30px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .letter-header p {
+      font-size: 14.5px;
+      color: #d8e2dc;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .letter-body {
+      padding: 32px 28px;
+    }
+
+    .spotify-wrap {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .spotify-label {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .intro-text {
+      font-size: 15.5px;
+      line-height: 1.85;
+      margin-bottom: 26px;
+    }
+
+    /* Interactive Flip / Reveal Cards */
+    .cards-heading {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid #e8e2d9;
+      border-left: 4px solid var(--crimson);
+      border-radius: 10px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pillar-card[data-accent="gold"] { border-left-color: var(--gold); }
+    .pillar-card[data-accent="pine"] { border-left-color: var(--bg-mid); }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pillar-label {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dark);
+    }
+
+    .pillar-toggle {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .pillar-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.3s ease;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #3d405b;
+    }
+
+    .pillar-card.open .pillar-content {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+
+    .ps-box {
+      background: #f3eee6;
+      border-radius: 10px;
+      padding: 20px 22px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .signoff {
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid #e8e2d9;
+    }
+
+    .signoff p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    .signoff .name {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--bg-mid);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow"></canvas>
+
+  <div class="container">
+    <!-- 1. Sealed Envelope Screen -->
+    <section class="envelope-screen" id="envelopeScreen">
+      <p class="eyebrow">&#10022; Season&rsquo;s Greetings &middot; 2026 &#10022;</p>
+      <h1 class="envelope-title">A quiet Christmas note for you, Ed</h1>
+      <p class="envelope-sub">Take a breath, turn your volume up a little, and tap to open.</p>
+
+      <button class="envelope-btn" id="openBtn" aria-label="Open Christmas letter">
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">Ed</div>
+          <span class="tap-hint">Tap to open</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- 2. Opened Letter Screen -->
+    <section class="letter-screen" id="letterScreen">
+      <div class="paper-card">
+        <div class="letter-header">
+          <p class="eyebrow" style="margin-bottom:8px;">&#10022; Christmas 2026 &#10022;</p>
+          <h1>Merry Christmas, Ed.</h1>
+          <p>No pressure, no expectations&mdash;just warmth for the holidays and something real to keep.</p>
+        </div>
+
+        <div class="letter-body">
+          <!-- Embedded Spotify Track -->
+          <div class="spotify-wrap">
+            <p class="spotify-label">Press play before you read</p>
+            <iframe
+              style="border-radius:12px"
+              src="https://open.spotify.com/embed/track/186NCtNk1tUYS7c2DxgJ7O?utm_source=generator&theme=0"
+              width="100%"
+              height="152"
+              frameBorder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <p class="intro-text">
+            I wanted to make you something small that stays&mdash;not to ask for anything, and not to complicate where we are, but because loving you has always been sincere for me, and you deserve to feel that warmth this Christmas.
+          </p>
+
+          <p class="cards-heading">Tap each card to read</p>
+          <div class="cards-grid">
+            <div class="pillar-card" data-accent="crimson" onclick="toggleCard(this)">
+              <div class="pillar-top">
+                <span class="pillar-label">01 &middot; The Love I Hold for You</span>
+                <span class="pillar-toggle">Open +</span>
+              </div>
+              <div class="pillar-content">
+                It&rsquo;s gentle, honest, and patient. It&rsquo;s the kind of love that remembers the silly, warm moments just as much as the deep ones, and wishes you peace even from afar.
+              </div>
+            </div>
+
+            <div class="pillar-card" data-accent="gold" onclick="toggleCard(this)">
+              <div class="pillar-top">
+                <span class="pillar-label">02 &middot; My Support</span>
+                <span class="pillar-toggle">Open +</span>
+              </div>
+              <div class="pillar-content">
+                Whatever you&rsquo;re carrying into the new year&mdash;the heavy days, the quiet doubts, the things you don&rsquo;t say out loud&mdash;I hope you never forget that you are worth showing up for.
+              </div>
+            </div>
+
+            <div class="pillar-card" data-accent="pine" onclick="toggleCard(this)">
+              <div class="pillar-top">
+                <span class="pillar-label">03 &middot; My Belief in You</span>
+                <span class="pillar-toggle">Open +</span>
+              </div>
+              <div class="pillar-content">
+                I believe in who you are and who you&rsquo;re still becoming. Even on the days you feel unsure of yourself, I&rsquo;ve seen what you&rsquo;re capable of, and I&rsquo;m always quietly cheering for your wins.
+              </div>
+            </div>
+          </div>
+
+          <div class="ps-box">
+            <strong>P.S.</strong> Wishing you a restful Christmas and a gentle start to 2027. I&rsquo;m not here to force anything&mdash;I just hope life is kind to you, and if the stars ever align again, I hope our hearts meet in a place that&rsquo;s lighter, warmer, and ready.
+          </div>
+
+          <div class="signoff">
+            <p>Always rooting for you,</p>
+            <p class="name">Sean</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Open envelope transition
+    const openBtn = document.getElementById("openBtn");
+    const envelopeScreen = document.getElementById("envelopeScreen");
+    const letterScreen = document.getElementById("letterScreen");
+
+    openBtn.addEventListener("click", () => {
+      envelopeScreen.classList.add("hidden");
+      setTimeout(() => {
+        letterScreen.classList.add("visible");
+      }, 150);
+    });
+
+    // Interactive card reveal
+    function toggleCard(card) {
+      const isOpen = card.classList.toggle("open");
+      card.querySelector(".pillar-toggle").textContent = isOpen ? "Close −" : "Open +";
+    }
+
+    // Lightweight falling snow
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let width, height, flakes;
+
+    function initSnow() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 1,
+        d: Math.random() * 0.6 + 0.3
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.01) * 0.3;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+      }
+      ctx.fill();
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", initSnow);
+    initSnow();
+    drawSnow();
+  </script>
+</body>
+</html>
