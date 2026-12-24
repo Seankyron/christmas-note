@@ -210,13 +210,29 @@
       margin-bottom: 10px;
     }
 
+    .spotify-fallback {
+      margin-top: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    .spotify-fallback a {
+      color: var(--crimson);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .spotify-fallback a:hover {
+      text-decoration: underline;
+    }
+
     .intro-text {
       font-size: 15.5px;
       line-height: 1.85;
       margin-bottom: 26px;
     }
 
-    /* Interactive Flip / Reveal Cards */
+    /* Interactive Reveal Cards */
     .cards-heading {
       font-family: Arial, sans-serif;
       font-size: 11px;
@@ -350,7 +366,7 @@
         </div>
 
         <div class="letter-body">
-          <!-- Embedded Spotify Track -->
+          <!-- Embedded Spotify Track + Direct Fallback -->
           <div class="spotify-wrap">
             <p class="spotify-label">Press play before you read</p>
             <iframe
@@ -362,6 +378,11 @@
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy">
             </iframe>
+            <p class="spotify-fallback">
+              <a href="https://open.spotify.com/track/186NCtNk1tUYS7c2DxgJ7O?si=1085c21a1381410b" target="_blank">
+                Listen to the full song on Spotify &rarr;
+              </a>
+            </p>
           </div>
 
           <p class="intro-text">
